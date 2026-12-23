@@ -15,10 +15,6 @@
     "message": "Scroll value (hold Alt)",
     "description": ""
   },
-  "scrollvalue_descr": {
-	"message": "Scroll value (J/K)",
-    "description": ""
-  },
   "pixels": {
     "message": "pixels",
     "description": ""
@@ -27,24 +23,8 @@
     "message": "PageDown and PageUp scroll the value indicated above",
     "description": ""
   },
-  "horizontalscroll": {
-    "message": "Use the shortcut J/K for horizontal scrolling",
-    "description": ""
-  },
-  "horizontalscrollshift": {
-    "message": "Use the shortcut Shift+J/Shift+K for horizontal scrolling",
-    "description": ""
-  },
-  "horizontalscrollalt": {
-    "message": "Use the shortcut Alt+J/Alt+K for horizontal scrolling",
-    "description": ""
-  },
   "smoothscrolling": {
     "message": "Smooth scrolling",
-    "description": ""
-  },
-  "smoothscrolling_use": {
-	"message": "Use smooth scrolling",
     "description": ""
   },
   "smoothscrolling_descr": {
@@ -56,7 +36,7 @@
     "description": ""
   },
   "blacklist_descr": {
-    "message": "Comma separated list of domains. Scrollkey will not work on these websites and their subdomains.",
+    "message": "Domains, separated by commas or on separate lines. Scrollkey doesn't work on these websites and their subdomains.",
     "description": ""
   },
   "scrollvaluedown": {
@@ -71,28 +51,60 @@
     "message": "Click a field and press the key you want to use.",
     "description": ""
   },
-  "scrollvalue_descr_shift": {
-    "message": "Scroll value (Shift+J/Shift+K)",
-    "description": ""
-  },
-  "scrollvalue_descr_alt": {
-    "message": "Scroll value (Alt+J/Alt+K)",
-    "description": ""
-  },
   "savepreferences": {
     "message": "Save preferences",
     "description": ""
   },
   "notify_preferences_saved": {
-	"message": "Saved preferences",
+    "message": "Saved preferences",
     "description": ""
   },
   "notify_tip_horizontal": {
-	"message": "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut.",
-	"description": ""
+    "message": "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut.",
+    "description": ""
   },
   "notify_tip_vertical": {
-	"message": "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut.",
-	"description": ""
+    "message": "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut.",
+    "description": ""
+  },
+  "keys": {
+    "message": "Keys",
+    "description": ""
+  },
+  "horizontal": {
+    "message": "Scroll horizontally",
+    "description": ""
+  },
+  "pagedownpageup_title": {
+    "message": "PageDown and PageUp",
+    "description": ""
+  },
+  "shortcuts_descr": {
+    "message": "Also: gg scrolls to the top, G (Shift+G) to the bottom. Scrollkey doesn't react while you type in a text field.",
+    "description": ""
+  },
+  "restore_defaults": {
+    "message": "Restore defaults",
+    "description": ""
+  },
+  "restore_defaults_descr": {
+    "message": "Put all preferences back to their default values. Save to keep them.",
+    "description": ""
+  },
+  "revert_changes": {
+    "message": "Undo changes",
+    "description": ""
+  },
+  "unsaved_changes": {
+    "message": "There are unsaved changes.",
+    "description": ""
+  },
+  "link_github": {
+    "message": "GitHub",
+    "description": ""
+  },
+  "link_donate": {
+    "message": "Donate",
+    "description": ""
   }
 }

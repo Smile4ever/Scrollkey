@@ -2,190 +2,131 @@
 <html>
   <head>
     <meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="css/options.css">
+	<link rel="icon" type="image/png" href="icons/scrollkey-128.png">
+	<title>Scrollkey</title>
   </head>
   <body>
-	<style>
-		/* Used from http://stackoverflow.com/questions/306252/how-to-align-checkboxes-and-their-labels-consistently-cross-browsers */
-		.labelbox label {
-			display: block;
-			padding-left: 15px;
-			text-indent: -15px;
-		}
+	<nav class="views">
+		<span class="title"><img src="icons/scrollkey-128.png" alt="" width="24" height="24">Scrollkey <span id="version" class="version"></span></span>
+		<a href="https://www.paypal.com/paypalme/Smile4ever/10" target="_blank" rel="noopener" class="donate"><span aria-hidden="true">♥</span> <span data-i18n="link_donate">Donate</span></a>
+	</nav>
 
-		input[type=checkbox] {
-			width: 13px;
-			height: 13px;
-			padding: 0;
-			margin:0;
-			margin-right: 3px;
-			vertical-align: bottom;
-			position: relative;
-			top: -1px;
-			*overflow: hidden;
-		}
-		/* End of used CSS */
-
-		input[type=number]{
-			max-width: 4em;
-		}
-
-		input.keycapture{
-			max-width: 6em;
-			text-align: center;
-			cursor: pointer;
-		}
-
-		body{
-			margin:0;
-			padding:0;
-		}
-
-		/* CSS used from https://github.com/kainsavage/HistoryBlock/blob/web-extension/options/options.css */
-		body, button, input, textarea {
-		  font-family: Segoe UI, sans-serif;
-		  font-size: 15px;
-		}
-
-		body, button{
-		  color: #333; /* From Mozilla Firefox CSS */
-		}
-
-		button {
-		  padding: 4px 20px;
-		  background-color: #fbfbfb;
-		  border: 1px solid #bbb;
-		  border-radius: 2px; /* From Mozilla Firefox CSS */
-		  margin: 0 4px;
-		}
-
-		button:hover {
-		  background-color: #ebebeb;
-		}
-		/* End of used CSS */
-
-		.descr{
-			margin-inline-start: 1em;
-			-moz-box-align: center;
-			font-size: 0.85em;
-			/* font-size: 1.25rem; */
-			color: gray;
-		}
-
-		.hr{
-			border-bottom: 1px solid #bbb
-		}
-
-		/* CSS used from https://davidwalsh.name/flexbox-column */
-		.flexbox-container {
-			display: -ms-flex;
-			display: -webkit-flex;
-			display: flex;
-		}
-
-		.flexbox-container > div {
-			width: 33%;
-			padding: 10px;
-		}
-
-		.flexbox-container > div:first-child {
-			margin-right: 20px;
-		}
-		/* End of used CSS */
-
-		button::-moz-focus-inner {
-			border: 0;
-		}
-		/*.labelbox{
-			min-width: 350px;
-		}*/
-	</style>
-
+	<!-- Only visible when the scripts didn't run, so this text can't be translated -->
 	<div class="refreshOptions">
 		Refresh this page (F5) to see the options of Scrollkey
 	</div>
-    <form id="optionsform" style="display: none">
-		<div class="hr"></div>
-		
-		<div class="flexbox-container">
-			<div class="labelbox">
-				<label><span data-i18n="scrollvalue" id="scrollvalue">Scroll value</span></label><div class="descr" data-i18n="scrollvalue_descr">Scroll value (J/K)</div>
-			</div>
+
+	<form id="optionsform" autocomplete="off" hidden>
+		<section class="view">
+		<div class="option description">
 			<div>
-				<div><input type="text" class="keycapture" id="scrollkey_scrollvaluedown" readonly> <span data-i18n="scrollvaluedown">Scroll down key</span></div>
-				<div><input type="text" class="keycapture" id="scrollkey_scrollvalueup" readonly> <span data-i18n="scrollvalueup">Scroll up key</span></div>
-				<p class="descr" data-i18n="keycapture_descr">Click a field and press the key you want to use.</p>
-				<div><input type="number" id="scrollkey_scrollvalue"> <span data-i18n="pixels">pixels</span></div>
-				<div><input type="checkbox" id="scrollkey_horizontal_scroll"><label for="scrollkey_horizontal_scroll"><span data-i18n="horizontalscroll">Use the shortcut J/K for horizontal scrolling</span></label></div>
-				<div><input type="checkbox" id="scrollkey_scroll_pagedown_pageup"><label for="scrollkey_scroll_pagedown_pageup"><span data-i18n="pagedownpageup">PageDown and PageUp scroll the value indicated above</span></label></div>
-			</div>
-			<div style="display:none">
-				<!-- Empty -->
+				<h1 class="tagline" data-i18n="extensionDescription">Scroll pages in VIM style, using j and k shortcuts.</h1>
+				<div class="descr"><span data-i18n="shortcuts_descr">Also: gg scrolls to the top, G (Shift+G) to the bottom. Scrollkey doesn't react while you type in a text field.</span>
+					<span class="links"><a href="https://github.com/Smile4ever/Scrollkey" target="_blank" rel="noopener"><span data-i18n="link_github">GitHub</span></a></span>
+				</div>
 			</div>
 		</div>
-		
-		<div class="hr"></div>
-		
-		<div class="flexbox-container">
+
+		<div class="option">
 			<div class="labelbox">
-				<label><span data-i18n="scrollvalueshift">Scroll value (Shift)</span></label><div class="descr" data-i18n="scrollvalue_descr_shift">Scroll value (Shift+J/Shift+K)</div>
+				<label id="keys_label"><span data-i18n="keys">Keys</span></label><div class="descr" data-i18n="keycapture_descr">Click a field and press the key you want to use.</div>
 			</div>
-			<div>
-				<div><input type="number" id="scrollkey_scrollvalue_shift"> <span data-i18n="pixels">pixels</span></div>
-				<div><input type="checkbox" id="scrollkey_horizontal_scroll_shift"><label for="scrollkey_horizontal_scroll_shift"><span data-i18n="horizontalscrollshift">Use the shortcut Shift+J/Shift+K for horizontal scrolling</span></label></div>
-			</div>
-			<div style="display:none">
-				<!-- Empty -->
-			</div>
-		</div>
-		
-		<div class="hr"></div>
-		
-		<div class="flexbox-container">
-			<div class="labelbox">
-				<label><span data-i18n="scrollvaluealt">Scroll value (Alt)</span></label><div class="descr" data-i18n="scrollvalue_descr_alt">Scroll value (Alt+J/Alt+K)</div>
-			</div>
-			<div>
-				<div><input type="number" id="scrollkey_scrollvalue_alt"> <span data-i18n="pixels">pixels</span></div>
-				<div><input type="checkbox" id="scrollkey_horizontal_scroll_alt"><label for="scrollkey_horizontal_scroll_alt"><span data-i18n="horizontalscrollalt">Use the shortcut Alt+J/Alt+K for horizontal scrolling</span></label></div>
-			</div>
-			<div style="display:none">
-				<!-- Empty -->
+			<div class="keys" role="group" aria-labelledby="keys_label">
+				<label class="key"><span data-i18n="scrollvaluedown">Scroll down key</span><input type="text" class="keycapture" id="scrollkey_scrollvaluedown" readonly></label>
+				<label class="key"><span data-i18n="scrollvalueup">Scroll up key</span><input type="text" class="keycapture" id="scrollkey_scrollvalueup" readonly></label>
 			</div>
 		</div>
 
 		<div class="hr"></div>
 
-		<div class="flexbox-container">
+		<div class="option">
 			<div class="labelbox">
-				<label><span data-i18n="smoothscrolling">Smooth scrolling</span></label><div class="descr" data-i18n="smoothscrolling_descr">Scroll with a nice animation</div>
+				<label for="scrollkey_scrollvalue"><span data-i18n="scrollvalue">Scroll value</span></label><div class="descr shortcut" data-modifier=""></div>
 			</div>
-			<div>
-				<div><input type="checkbox" id="scrollkey_smooth_scrolling"><label for="scrollkey_smooth_scrolling"><span data-i18n="smoothscrolling_use">Use smooth scrolling</span></label></div>
-			</div>
-			<div style="display:none">
-				<!-- Empty -->
+			<div class="scroll-row">
+				<span class="amount"><input type="number" min="1" id="scrollkey_scrollvalue"> <span data-i18n="pixels">pixels</span></span>
+				<label class="switch-label"><input type="checkbox" class="switch" id="scrollkey_horizontal_scroll"><span data-i18n="horizontal">Scroll horizontally</span></label>
 			</div>
 		</div>
 
 		<div class="hr"></div>
 
-		<div class="flexbox-container">
+		<div class="option">
 			<div class="labelbox">
-				<label><span data-i18n="blacklist">Domain blacklist</span></label><div class="descr" data-i18n="blacklist_descr">Comma separated list of domains. Scrollkey will not work on these websites.</div>
+				<label for="scrollkey_scrollvalue_shift"><span data-i18n="scrollvalueshift">Scroll value (hold Shift)</span></label><div class="descr shortcut" data-modifier="Shift"></div>
 			</div>
-			<div>
-				<textarea id="scrollkey_blacklist" style="width:180%; z-index: 99; height: 233px;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="facebook.com, evernote.com"></textarea><!-- 215% for Nightly is better -->
-			</div>
-			<div style="display:none">
-				<!-- Empty -->
+			<div class="scroll-row">
+				<span class="amount"><input type="number" min="1" id="scrollkey_scrollvalue_shift"> <span data-i18n="pixels">pixels</span></span>
+				<label class="switch-label"><input type="checkbox" class="switch" id="scrollkey_horizontal_scroll_shift"><span data-i18n="horizontal">Scroll horizontally</span></label>
 			</div>
 		</div>
 
-        <button type="submit"><span data-i18n="savepreferences">Save preferences</span></button>
+		<div class="hr"></div>
+
+		<div class="option">
+			<div class="labelbox">
+				<label for="scrollkey_scrollvalue_alt"><span data-i18n="scrollvaluealt">Scroll value (hold Alt)</span></label><div class="descr shortcut" data-modifier="Alt"></div>
+			</div>
+			<div class="scroll-row">
+				<span class="amount"><input type="number" min="1" id="scrollkey_scrollvalue_alt"> <span data-i18n="pixels">pixels</span></span>
+				<label class="switch-label"><input type="checkbox" class="switch" id="scrollkey_horizontal_scroll_alt"><span data-i18n="horizontal">Scroll horizontally</span></label>
+			</div>
+		</div>
+
+		<div class="hr"></div>
+
+		<div class="option">
+			<div class="labelbox">
+				<label for="scrollkey_scroll_pagedown_pageup"><span data-i18n="pagedownpageup_title">PageDown and PageUp</span></label><div class="descr" data-i18n="pagedownpageup">PageDown and PageUp scroll the value indicated above</div>
+			</div>
+			<div>
+				<input type="checkbox" class="switch" id="scrollkey_scroll_pagedown_pageup">
+			</div>
+		</div>
+
+		<div class="hr"></div>
+
+		<div class="option">
+			<div class="labelbox">
+				<label for="scrollkey_smooth_scrolling"><span data-i18n="smoothscrolling">Smooth scrolling</span></label><div class="descr" data-i18n="smoothscrolling_descr">Scroll with a nice animation</div>
+			</div>
+			<div>
+				<input type="checkbox" class="switch" id="scrollkey_smooth_scrolling">
+			</div>
+		</div>
+
+		<div class="hr"></div>
+
+		<div class="option">
+			<div class="labelbox">
+				<label for="scrollkey_blacklist"><span data-i18n="blacklist">Domain blacklist</span></label><div class="descr" data-i18n="blacklist_descr">Domains, separated by commas or on separate lines. Scrollkey doesn't work on these websites and their subdomains.</div>
+			</div>
+			<div>
+				<textarea id="scrollkey_blacklist" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="facebook.com, evernote.com"></textarea>
+			</div>
+		</div>
+
+		<div class="hr"></div>
+
+		<div class="option">
+			<div class="labelbox">
+				<label><span data-i18n="restore_defaults">Restore defaults</span></label><div class="descr" data-i18n="restore_defaults_descr">Put all preferences back to their default values. Save to keep them.</div>
+			</div>
+			<div>
+				<button type="button" id="restore_defaults"><span data-i18n="restore_defaults">Restore defaults</span></button>
+			</div>
+		</div>
+		</section>
+
+		<div class="savebar">
+			<span id="save_status" role="status"></span>
+			<button type="button" id="revert_changes" disabled><span data-i18n="revert_changes">Undo changes</span></button>
+			<button type="submit" class="save" disabled><span data-i18n="savepreferences">Save preferences</span></button>
+		</div>
     </form>
 
     <script src="options.js" defer></script>
-
   </body>
-
 </html>

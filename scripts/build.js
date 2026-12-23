@@ -12,7 +12,7 @@ const zlib = require("zlib");
 const ROOT = path.join(__dirname, "..");
 
 const COMMON_FILES = [
-	"_locales", "icons/scrollkey-128.png", "options.html", "options.js", "scrollkey.js", "background.js"
+	"_locales", "css", "icons/scrollkey-128.png", "options.html", "options.js", "scrollkey.js", "background.js"
 ];
 
 const TARGETS = {

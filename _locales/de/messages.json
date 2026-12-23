@@ -23,24 +23,8 @@
     "message": "PageDown und PageUp scrollen um den oben angegebenen Wert weiter",
     "description": ""
   },
-  "horizontalscroll": {
-    "message": "Verwende j und k für horizontales Scrollen",
-    "description": ""
-  },
-  "horizontalscrollshift": {
-    "message": "Verwende Shift+j und Shift+k für horizontales Scrollen",
-    "description": ""
-  },
-  "horizontalscrollalt": {
-    "message": "Verwende Alt+j und Alt+k für horizontales Scrollen",
-    "description": ""
-  },
   "smoothscrolling": {
     "message": "Smooth scrolling",
-    "description": ""
-  },
-  "smoothscrolling_use": {
-	"message": "Use smooth scrolling",
     "description": ""
   },
   "smoothscrolling_descr": {
@@ -52,7 +36,7 @@
     "description": ""
   },
   "blacklist_descr": {
-    "message": "Comma separated list of domains. Scrollkey will not work on these websites.",
+    "message": "Domains, durch Kommas getrennt oder in eigenen Zeilen. Scrollkey funktioniert nicht auf diesen Websites und ihren Subdomains.",
     "description": ""
   },
   "savepreferences": {
@@ -64,11 +48,63 @@
     "description": ""
   },
   "notify_tip_horizontal": {
-	"message": "Auf dieser Seite kann nicht horizontal gescrollt werden. Ändere die Einstellungen um vertikal zu scrollen oder versuche eine andere Tastenkombination",
-	"description": ""
+    "message": "Auf dieser Seite kann nicht horizontal gescrollt werden. Ändere die Einstellungen um vertikal zu scrollen oder versuche eine andere Tastenkombination",
+    "description": ""
   },
   "notify_tip_vertical": {
-	"message": "Auf dieser Seite kann nicht vertikal gescrollt werden. Ändere die Einstellungen um vertikal zu scrollen oder versuche eine andere Tastenkombination",
-	"description": ""
+    "message": "Auf dieser Seite kann nicht vertikal gescrollt werden. Ändere die Einstellungen um vertikal zu scrollen oder versuche eine andere Tastenkombination",
+    "description": ""
+  },
+  "keys": {
+    "message": "Tasten",
+    "description": ""
+  },
+  "horizontal": {
+    "message": "Horizontal scrollen",
+    "description": ""
+  },
+  "pagedownpageup_title": {
+    "message": "Bild ab und Bild auf",
+    "description": ""
+  },
+  "shortcuts_descr": {
+    "message": "Außerdem: gg scrollt nach oben, G (Umschalt+G) nach unten. Scrollkey reagiert nicht, während Sie in ein Textfeld schreiben.",
+    "description": ""
+  },
+  "restore_defaults": {
+    "message": "Standardwerte wiederherstellen",
+    "description": ""
+  },
+  "restore_defaults_descr": {
+    "message": "Alle Einstellungen auf ihre Standardwerte zurücksetzen. Speichern Sie, um sie zu behalten.",
+    "description": ""
+  },
+  "revert_changes": {
+    "message": "Änderungen verwerfen",
+    "description": ""
+  },
+  "unsaved_changes": {
+    "message": "Es gibt ungespeicherte Änderungen.",
+    "description": ""
+  },
+  "link_github": {
+    "message": "GitHub",
+    "description": ""
+  },
+  "link_donate": {
+    "message": "Spenden",
+    "description": ""
+  },
+  "scrollvaluedown": {
+    "message": "Taste zum Herunterscrollen",
+    "description": ""
+  },
+  "scrollvalueup": {
+    "message": "Taste zum Hochscrollen",
+    "description": ""
+  },
+  "keycapture_descr": {
+    "message": "Klicken Sie auf ein Feld und drücken Sie die gewünschte Taste.",
+    "description": ""
   }
 }

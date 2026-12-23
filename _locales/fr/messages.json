@@ -23,24 +23,8 @@
     "message": "PageDown et PageUp défile la valeur indiquée ci-dessus",
     "description": ""
   },
-  "horizontalscroll": {
-    "message": "Utilisez la touche de raccourci J/K pour le défilement horizontal",
-    "description": ""
-  },
-  "horizontalscrollshift": {
-    "message": "Utilisez la touche de raccourci Maj+J/Maj+K pour le défilement horizontal",
-    "description": ""
-  },
-  "horizontalscrollalt": {
-    "message": "Utilisez la touche de raccourci Alt+J/Alt+K pour le défilement horizontal",
-    "description": ""
-  },
   "smoothscrolling": {
     "message": "Smooth scrolling",
-    "description": ""
-  },
-  "smoothscrolling_use": {
-	"message": "Use smooth scrolling",
     "description": ""
   },
   "smoothscrolling_descr": {
@@ -52,7 +36,7 @@
     "description": ""
   },
   "blacklist_descr": {
-    "message": "Comma separated list of domains. Scrollkey will not work on these websites.",
+    "message": "Domaines, séparés par des virgules ou sur des lignes distinctes. Scrollkey ne fonctionne pas sur ces sites et leurs sous-domaines.",
     "description": ""
   },
   "savepreferences": {
@@ -64,11 +48,63 @@
     "description": ""
   },
   "notify_tip_horizontal": {
-	"message": "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut.",
-	"description": ""
+    "message": "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut.",
+    "description": ""
   },
   "notify_tip_vertical": {
-	"message": "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut.",
-	"description": ""
+    "message": "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut.",
+    "description": ""
+  },
+  "keys": {
+    "message": "Touches",
+    "description": ""
+  },
+  "horizontal": {
+    "message": "Défiler horizontalement",
+    "description": ""
+  },
+  "pagedownpageup_title": {
+    "message": "Page suivante et Page précédente",
+    "description": ""
+  },
+  "shortcuts_descr": {
+    "message": "Aussi : gg fait défiler vers le haut, G (Maj+G) vers le bas. Scrollkey ne réagit pas pendant que vous tapez dans un champ de texte.",
+    "description": ""
+  },
+  "restore_defaults": {
+    "message": "Restaurer les valeurs par défaut",
+    "description": ""
+  },
+  "restore_defaults_descr": {
+    "message": "Remettre toutes les préférences à leurs valeurs par défaut. Enregistrez pour les conserver.",
+    "description": ""
+  },
+  "revert_changes": {
+    "message": "Annuler les modifications",
+    "description": ""
+  },
+  "unsaved_changes": {
+    "message": "Il y a des modifications non enregistrées.",
+    "description": ""
+  },
+  "link_github": {
+    "message": "GitHub",
+    "description": ""
+  },
+  "link_donate": {
+    "message": "Faire un don",
+    "description": ""
+  },
+  "scrollvaluedown": {
+    "message": "Touche pour défiler vers le bas",
+    "description": ""
+  },
+  "scrollvalueup": {
+    "message": "Touche pour défiler vers le haut",
+    "description": ""
+  },
+  "keycapture_descr": {
+    "message": "Cliquez sur un champ et appuyez sur la touche que vous voulez utiliser.",
+    "description": ""
   }
 }

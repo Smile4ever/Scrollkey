@@ -23,24 +23,8 @@
     "message": "Hacer que AvPág y RePág desplacen la pagina en el valor indicado anteriormente",
     "description": ""
   },
-  "horizontalscroll": {
-    "message": "Utilizar J/K para desplazarse horizontalmente",
-    "description": ""
-  },
-  "horizontalscrollshift": {
-    "message": "Utilizar Shift+J/Shift+K para desplazarse horizontalmente",
-    "description": ""
-  },
-  "horizontalscrollalt": {
-    "message": "Utilizar Alt+J/Alt+K para desplazarse horizontalmente",
-    "description": ""
-  },
   "smoothscrolling": {
     "message": "Smooth scrolling",
-    "description": ""
-  },
-  "smoothscrolling_use": {
-	"message": "Use smooth scrolling",
     "description": ""
   },
   "smoothscrolling_descr": {
@@ -52,7 +36,7 @@
     "description": ""
   },
   "blacklist_descr": {
-    "message": "Comma separated list of domains. Scrollkey will not work on these websites.",
+    "message": "Dominios, separados por comas o en líneas distintas. Scrollkey no funciona en estos sitios web ni en sus subdominios.",
     "description": ""
   },
   "savepreferences": {
@@ -64,11 +48,63 @@
     "description": ""
   },
   "notify_tip_horizontal": {
-	"message": "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut.",
-	"description": ""
+    "message": "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut.",
+    "description": ""
   },
   "notify_tip_vertical": {
-	"message": "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut.",
-	"description": ""
+    "message": "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut.",
+    "description": ""
+  },
+  "keys": {
+    "message": "Teclas",
+    "description": ""
+  },
+  "horizontal": {
+    "message": "Desplazamiento horizontal",
+    "description": ""
+  },
+  "pagedownpageup_title": {
+    "message": "AvPág y RePág",
+    "description": ""
+  },
+  "shortcuts_descr": {
+    "message": "Además: gg desplaza al principio, G (Mayús+G) al final. Scrollkey no reacciona mientras escribe en un campo de texto.",
+    "description": ""
+  },
+  "restore_defaults": {
+    "message": "Restaurar valores predeterminados",
+    "description": ""
+  },
+  "restore_defaults_descr": {
+    "message": "Devolver todas las preferencias a sus valores predeterminados. Guarde para conservarlos.",
+    "description": ""
+  },
+  "revert_changes": {
+    "message": "Deshacer cambios",
+    "description": ""
+  },
+  "unsaved_changes": {
+    "message": "Hay cambios sin guardar.",
+    "description": ""
+  },
+  "link_github": {
+    "message": "GitHub",
+    "description": ""
+  },
+  "link_donate": {
+    "message": "Donar",
+    "description": ""
+  },
+  "scrollvaluedown": {
+    "message": "Tecla para desplazarse hacia abajo",
+    "description": ""
+  },
+  "scrollvalueup": {
+    "message": "Tecla para desplazarse hacia arriba",
+    "description": ""
+  },
+  "keycapture_descr": {
+    "message": "Haga clic en un campo y pulse la tecla que desea usar.",
+    "description": ""
   }
 }

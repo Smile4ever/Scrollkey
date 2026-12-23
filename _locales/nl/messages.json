@@ -19,32 +19,12 @@
     "message": "pixels",
     "description": ""
   },
-  "scrollvalue_descr": {
-	"message": "Scrollwaarde (J/K)",
-    "description": ""
-  },
   "pagedownpageup": {
     "message": "PageDown en PageUp scrollen de waarde zoals hierboven aangegeven",
     "description": ""
   },
-  "horizontalscroll": {
-    "message": "Gebruik de sneltoets J/K voor horizontaal scrollen",
-    "description": ""
-  },
-  "horizontalscrollshift": {
-    "message": "Gebruik de sneltoets Shift+J/Shift+K voor horizontaal scrollen",
-    "description": ""
-  },
-  "horizontalscrollalt": {
-    "message": "Gebruik de sneltoets Alt+J/Alt+K voor horizontaal scrollen",
-    "description": ""
-  },
   "smoothscrolling": {
     "message": "Smooth scrolling",
-    "description": ""
-  },
-  "smoothscrolling_use": {
-	"message": "Gebruik smooth scrolling",
     "description": ""
   },
   "smoothscrolling_descr": {
@@ -56,7 +36,7 @@
     "description": ""
   },
   "blacklist_descr": {
-    "message": "Kommagescheiden lijst van domeinen. Scrollkey zal niet werken op deze websites en hun subdomeinen.",
+    "message": "Domeinen, gescheiden door komma's of op aparte regels. Scrollkey werkt niet op deze websites en hun subdomeinen.",
     "description": ""
   },
   "scrollvaluedown": {
@@ -71,14 +51,6 @@
     "message": "Klik op een veld en druk op de toets die je wilt gebruiken.",
     "description": ""
   },
-  "scrollvalue_descr_shift": {
-    "message": "Scrollwaarde (Shift+J/Shift+K)",
-    "description": ""
-  },
-  "scrollvalue_descr_alt": {
-    "message": "Scrollwaarde (Alt+J/Alt+K)",
-    "description": ""
-  },
   "savepreferences": {
     "message": "Voorkeuren opslaan",
     "description": ""
@@ -88,11 +60,51 @@
     "description": ""
   },
   "notify_tip_horizontal": {
-	"message": "Deze pagina kan niet horizontaal gescrold worden. Verander de voorkeuren om verticaal te scrollen of probeer een andere sneltoets.",
-	"description": ""
+    "message": "Deze pagina kan niet horizontaal gescrold worden. Verander de voorkeuren om verticaal te scrollen of probeer een andere sneltoets.",
+    "description": ""
   },
   "notify_tip_vertical": {
-	"message": "Deze pagina kan niet verticaal gescrold worden. Verander de voorkeuren om horizontaal te scrollen of probeer een andere sneltoets.",
-	"description": ""
+    "message": "Deze pagina kan niet verticaal gescrold worden. Verander de voorkeuren om horizontaal te scrollen of probeer een andere sneltoets.",
+    "description": ""
+  },
+  "keys": {
+    "message": "Toetsen",
+    "description": ""
+  },
+  "horizontal": {
+    "message": "Horizontaal scrollen",
+    "description": ""
+  },
+  "pagedownpageup_title": {
+    "message": "PageDown en PageUp",
+    "description": ""
+  },
+  "shortcuts_descr": {
+    "message": "Ook: gg scrolt naar boven, G (Shift+G) naar beneden. Scrollkey reageert niet terwijl je in een tekstveld typt.",
+    "description": ""
+  },
+  "restore_defaults": {
+    "message": "Standaardwaarden herstellen",
+    "description": ""
+  },
+  "restore_defaults_descr": {
+    "message": "Zet alle voorkeuren terug naar hun standaardwaarden. Sla op om ze te bewaren.",
+    "description": ""
+  },
+  "revert_changes": {
+    "message": "Wijzigingen ongedaan maken",
+    "description": ""
+  },
+  "unsaved_changes": {
+    "message": "Er zijn niet-opgeslagen wijzigingen.",
+    "description": ""
+  },
+  "link_github": {
+    "message": "GitHub",
+    "description": ""
+  },
+  "link_donate": {
+    "message": "Doneren",
+    "description": ""
   }
 }
