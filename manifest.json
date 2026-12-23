@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Scrollkey",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "__MSG_extensionDescription__",
   "homepage_url": "https://github.com/Smile4ever/Scrollkey",
   "default_locale": "en",
@@ -11,7 +11,7 @@
     ]
   },
   "icons": {
-    "32": "icons/scrollkey.svg"
+    "128": "icons/scrollkey-128.png"
   },
   "content_scripts": [
     {
@@ -21,13 +21,18 @@
       "js": [
         "scrollkey.js"
       ],
-      "run_at": "document_start"
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
     }
   ],
   "browser_specific_settings": {
 		"gecko": {
 			"id": "scrollkey@hugsmile.eu",
-			"strict_min_version": "109.0"
+			"strict_min_version": "109.0",
+			"data_collection_permissions": {
+				"required": ["none"]
+			}
 		}
 	},
   "options_ui": {
@@ -35,7 +40,6 @@
   },
   "permissions": [
     "storage",
-    "tabs",
     "notifications"
   ]
 }

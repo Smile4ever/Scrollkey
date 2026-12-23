@@ -29,6 +29,12 @@
 			max-width: 4em;
 		}
 
+		input.keycapture{
+			max-width: 6em;
+			text-align: center;
+			cursor: pointer;
+		}
+
 		body{
 			margin:0;
 			padding:0;
@@ -105,9 +111,9 @@
 				<label><span data-i18n="scrollvalue" id="scrollvalue">Scroll value</span></label><div class="descr" data-i18n="scrollvalue_descr">Scroll value (J/K)</div>
 			</div>
 			<div>
-				<div><input type="number" id="scrollkey_scrollvaluedown"> <span data-i18n="scrollvaluedown">Scroll Down Keycode</span></div>
-				<div><input type="number" id="scrollkey_scrollvalueup"> <span data-i18n="scrollvalueup">Scroll Up Keycode</span></div>
-				<p><a href="http://keycode.info/">JavaScript Event KeyCodes</a></p>
+				<div><input type="text" class="keycapture" id="scrollkey_scrollvaluedown" readonly> <span data-i18n="scrollvaluedown">Scroll down key</span></div>
+				<div><input type="text" class="keycapture" id="scrollkey_scrollvalueup" readonly> <span data-i18n="scrollvalueup">Scroll up key</span></div>
+				<p class="descr" data-i18n="keycapture_descr">Click a field and press the key you want to use.</p>
 				<div><input type="number" id="scrollkey_scrollvalue"> <span data-i18n="pixels">pixels</span></div>
 				<div><input type="checkbox" id="scrollkey_horizontal_scroll"><label for="scrollkey_horizontal_scroll"><span data-i18n="horizontalscroll">Use the shortcut J/K for horizontal scrolling</span></label></div>
 				<div><input type="checkbox" id="scrollkey_scroll_pagedown_pageup"><label for="scrollkey_scroll_pagedown_pageup"><span data-i18n="pagedownpageup">PageDown and PageUp scroll the value indicated above</span></label></div>
@@ -121,7 +127,7 @@
 		
 		<div class="flexbox-container">
 			<div class="labelbox">
-				<label><span data-i18n="scrollvalueshift">Scroll value (Shift)</span></label><div class="descr" data-i18n="scrollvalue_descr">Scroll value (Shift+J/Shift+K)</div>
+				<label><span data-i18n="scrollvalueshift">Scroll value (Shift)</span></label><div class="descr" data-i18n="scrollvalue_descr_shift">Scroll value (Shift+J/Shift+K)</div>
 			</div>
 			<div>
 				<div><input type="number" id="scrollkey_scrollvalue_shift"> <span data-i18n="pixels">pixels</span></div>
@@ -136,7 +142,7 @@
 		
 		<div class="flexbox-container">
 			<div class="labelbox">
-				<label><span data-i18n="scrollvaluealt">Scroll value (Alt)</span></label><div class="descr" data-i18n="scrollvalue_descr">Scroll value (Alt+J/Alt+K)</div>
+				<label><span data-i18n="scrollvaluealt">Scroll value (Alt)</span></label><div class="descr" data-i18n="scrollvalue_descr_alt">Scroll value (Alt+J/Alt+K)</div>
 			</div>
 			<div>
 				<div><input type="number" id="scrollkey_scrollvalue_alt"> <span data-i18n="pixels">pixels</span></div>
@@ -168,7 +174,7 @@
 				<label><span data-i18n="blacklist">Domain blacklist</span></label><div class="descr" data-i18n="blacklist_descr">Comma separated list of domains. Scrollkey will not work on these websites.</div>
 			</div>
 			<div>
-				<textarea id="scrollkey_blacklist" style="width:180%; z-index: 99; height: 233px;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="facebook.com, somewebsite.org"></textarea><!-- 215% for Nightly is better -->
+				<textarea id="scrollkey_blacklist" style="width:180%; z-index: 99; height: 233px;" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="facebook.com, evernote.com"></textarea><!-- 215% for Nightly is better -->
 			</div>
 			<div style="display:none">
 				<!-- Empty -->

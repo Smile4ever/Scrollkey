@@ -56,7 +56,27 @@
     "description": ""
   },
   "blacklist_descr": {
-    "message": "Kommagescheiden lijst van domeinen. Scrollkey zal niet werken op deze websites.",
+    "message": "Kommagescheiden lijst van domeinen. Scrollkey zal niet werken op deze websites en hun subdomeinen.",
+    "description": ""
+  },
+  "scrollvaluedown": {
+    "message": "Toets om naar beneden te scrollen",
+    "description": ""
+  },
+  "scrollvalueup": {
+    "message": "Toets om naar boven te scrollen",
+    "description": ""
+  },
+  "keycapture_descr": {
+    "message": "Klik op een veld en druk op de toets die je wilt gebruiken.",
+    "description": ""
+  },
+  "scrollvalue_descr_shift": {
+    "message": "Scrollwaarde (Shift+J/Shift+K)",
+    "description": ""
+  },
+  "scrollvalue_descr_alt": {
+    "message": "Scrollwaarde (Alt+J/Alt+K)",
     "description": ""
   },
   "savepreferences": {

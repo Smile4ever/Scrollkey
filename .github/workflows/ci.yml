@@ -1,0 +1,51 @@
+name: Node.js CI
+
+on:
+  push:
+    branches: [ master ]
+  pull_request:
+    branches: [ master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Setup Node.js
+      uses: actions/setup-node@v7
+      with:
+        node-version: "lts/*"
+        cache: npm
+    - name: Install
+      run: npm ci --ignore-scripts
+    - name: Test
+      run: npm test
+    - name: Build
+      run: |
+        npm run build
+        echo "VERSION=$(node -p "require('./manifest.json').version")" >> "$GITHUB_ENV"
+    - name: Lint (Firefox)
+      run: npx --yes web-ext@8 lint -s dist/firefox
+    - name: Upload
+      uses: actions/upload-artifact@v7
+      with:
+        name: scrollkey-${{ env.VERSION }}
+        path: web-ext-artifacts/scrollkey-${{ env.VERSION }}.*.zip
+    - name: Tag and release
+      if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        if git ls-remote --exit-code --tags origin "refs/tags/$VERSION" > /dev/null; then
+          echo "Tag $VERSION already exists"
+        else
+          node scripts/changelog.js "$VERSION" > release-notes.md
+          # Title: "<version> (<date>)" with the date from CHANGELOG.md, or only the version without a date
+          TITLE=$(node -p "const d = require('./scripts/changelog.js').getSection(require('fs').readFileSync('CHANGELOG.md', 'utf8'), process.env.VERSION).date; process.env.VERSION + (d ? ' (' + d + ')' : '')")
+          gh release create "$VERSION" web-ext-artifacts/scrollkey-$VERSION.*.zip \
+            --target "$GITHUB_SHA" --title "$TITLE" --notes-file release-notes.md
+        fi

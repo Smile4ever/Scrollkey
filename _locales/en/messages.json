@@ -56,7 +56,27 @@
     "description": ""
   },
   "blacklist_descr": {
-    "message": "Comma separated list of domains. Scrollkey will not work on these websites.",
+    "message": "Comma separated list of domains. Scrollkey will not work on these websites and their subdomains.",
+    "description": ""
+  },
+  "scrollvaluedown": {
+    "message": "Scroll down key",
+    "description": ""
+  },
+  "scrollvalueup": {
+    "message": "Scroll up key",
+    "description": ""
+  },
+  "keycapture_descr": {
+    "message": "Click a field and press the key you want to use.",
+    "description": ""
+  },
+  "scrollvalue_descr_shift": {
+    "message": "Scroll value (Shift+J/Shift+K)",
+    "description": ""
+  },
+  "scrollvalue_descr_alt": {
+    "message": "Scroll value (Alt+J/Alt+K)",
     "description": ""
   },
   "savepreferences": {

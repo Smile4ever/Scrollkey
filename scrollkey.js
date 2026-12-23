@@ -1,356 +1,251 @@
-/// Static variables
-let scrollValue;
-let horizontalScroll;
-let scrollPageDownPageUp;
-let alreadyNotifiedStatus = "";
+// Chrome has no "browser" namespace; its "chrome" APIs return promises in Manifest V3
+globalThis.browser = globalThis.browser || globalThis.chrome;
 
 /// Constants
 const UP = -1;
 const DOWN = 1;
+const KEYCODE_G = 71;
+const KEYCODE_PAGEUP = 33;
+const KEYCODE_PAGEDOWN = 34;
+const DOUBLE_KEYDOWN_THRESHOLD = 250;
+
+const DEFAULTS = {
+	scrollkey_horizontal_scroll: false,
+	scrollkey_horizontal_scroll_shift: false,
+	scrollkey_horizontal_scroll_alt: false,
+	scrollkey_scrollvaluedown: 74, // j
+	scrollkey_scrollvalueup: 75, // k
+	scrollkey_scrollvalue: 400,
+	scrollkey_scrollvalue_shift: 400,
+	scrollkey_scrollvalue_alt: 400,
+	scrollkey_scroll_pagedown_pageup: false,
+	scrollkey_blacklist: "",
+	scrollkey_smooth_scrolling: false
+};
+
+/// State
+let prefs = Object.assign({}, DEFAULTS);
+let blacklist = [];
+let registered = false;
+let alreadyNotifiedStatus = "";
+let lastG = 0;
 
 /// Preferences
-// Horizontal scroll
-let scrollkey_horizontal_scroll;
-let scrollkey_horizontal_scroll_shift;
-let scrollkey_horizontal_scroll_alt;
+function toNumber(value, defaultValue){
+	const n = parseInt(value, 10);
+	return isNaN(n) ? defaultValue : n;
+}
 
-// Scrollvalue
-let scrollkey_scrollvalue;
-let scrollkey_scrollvalue_shift;
-let scrollkey_scrollvalue_alt;
+function parseBlacklist(value){
+	// Accept commas, spaces and newlines as separators
+	return String(value || "")
+		.split(/[\s,]+/)
+		.map((site) => site.trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/^www\./, "").split("/")[0])
+		.filter((site) => site.length > 0);
+}
 
-// Scrollvaluekey
-let scrollkey_scrollvaluedown;
-let scrollkey_scrollvalueup;
+function applyPrefs(result){
+	prefs = Object.assign({}, DEFAULTS);
+	for(let p in DEFAULTS){
+		if(result[p] !== undefined && result[p] !== ""){
+			prefs[p] = result[p];
+		}
+	}
 
-// Blacklist (array)
-let scrollkey_blacklist;
+	for(let p of ["scrollkey_scrollvaluedown", "scrollkey_scrollvalueup", "scrollkey_scrollvalue", "scrollkey_scrollvalue_shift", "scrollkey_scrollvalue_alt"]){
+		prefs[p] = toNumber(prefs[p], DEFAULTS[p]);
+	}
 
-// PageUp/PageDown
-let scrollkey_scroll_pagedown_pageup;
+	blacklist = parseBlacklist(prefs.scrollkey_blacklist);
+}
 
-// Smooth scrolling?
-let scrollkey_smooth_scrolling;
+function isBlacklisted(){
+	let hostname = window.location.hostname;
+	if(!hostname){
+		// about:blank / srcdoc frames inherit the origin of their parent
+		try{
+			hostname = window.top.location.hostname;
+		}catch(ex){
+			return false;
+		}
+	}
+	hostname = hostname.toLowerCase().replace(/^www\./, "");
+
+	// Blacklisting example.com also blacklists all subdomains of example.com
+	return blacklist.some((site) => hostname === site || hostname.endsWith("." + site));
+}
+
+function updateRegistration(){
+	const shouldRegister = !isBlacklisted();
+	if(shouldRegister && !registered){
+		window.addEventListener("keydown", onKeydown);
+		registered = true;
+	}else if(!shouldRegister && registered){
+		window.removeEventListener("keydown", onKeydown);
+		registered = false;
+	}
+}
 
 function init(){
-	let valueOrDefault = function(value, defaultValue){
-		if(value == undefined)
-			return defaultValue;
-		return value;
-	}
-
-	let valueOrDefaultArray = function(value, defaultValue){
-		let calcValue = valueOrDefault(value, defaultValue);
-		return calcValue.split(" ").join("").split(",");
-	}
-
-	browser.storage.sync.get([
-		"scrollkey_horizontal_scroll",
-		"scrollkey_horizontal_scroll_shift",
-		"scrollkey_horizontal_scroll_alt",
-		"scrollkey_scrollvaluedown",
-		"scrollkey_scrollvalueup",
-		"scrollkey_scrollvalue",
-		"scrollkey_scrollvalue_shift",
-		"scrollkey_scrollvalue_alt",
-		"scrollkey_scroll_pagedown_pageup",
-		"scrollkey_blacklist",
-		"scrollkey_smooth_scrolling"
-	]).then((result) => {
-		scrollkey_horizontal_scroll = valueOrDefault(result.scrollkey_horizontal_scroll, false);
-		scrollkey_horizontal_scroll_shift = valueOrDefault(result.scrollkey_horizontal_scroll_shift, false);
-		scrollkey_horizontal_scroll_alt = valueOrDefault(result.scrollkey_horizontal_scroll_alt, false);
-
-		scrollkey_scrollvaluedown = valueOrDefault(result.scrollkey_scrollvaluedown, 74);
-		scrollkey_scrollvalueup = valueOrDefault(result.scrollkey_scrollvalueup, 75);
-
-		scrollkey_scrollvalue = valueOrDefault(result.scrollkey_scrollvalue, 400);
-		scrollkey_scrollvalue_shift = valueOrDefault(result.scrollkey_scrollvalue_shift, 400);
-		scrollkey_scrollvalue_alt = valueOrDefault(result.scrollkey_scrollvalue_alt, 400);
-
-		scrollkey_scroll_pagedown_pageup = valueOrDefault(result.scrollkey_scroll_pagedown_pageup, false);
-
-		scrollkey_blacklist = valueOrDefaultArray(result.scrollkey_blacklist, "");
-
-		scrollkey_smooth_scrolling = valueOrDefault(result.scrollkey_smooth_scrolling, false);
-
-		let preventRegistering = false;
-		let rootDomain = getRootDomain(window.location.href);
-
-		for(let site of scrollkey_blacklist){
-			if(site == rootDomain){
-				preventRegistering = true;
-			}
-		}
-
-		if(!preventRegistering){
-			//console.log("Registering for " + window.location.href);
-			registerScrollkey();
-		}else{
-			//console.log("Not registering Scrollkey for " + window.location.href);
-		}
+	browser.storage.sync.get(Object.keys(DEFAULTS)).then((result) => {
+		applyPrefs(result);
+		updateRegistration();
 	}).catch(console.error);
+
+	// Apply changed preferences (including the blacklist) without reloading the page
+	browser.storage.onChanged.addListener((changes, area) => {
+		if(area !== "sync") return;
+		browser.storage.sync.get(Object.keys(DEFAULTS)).then((result) => {
+			applyPrefs(result);
+			updateRegistration();
+		}).catch(console.error);
+	});
 }
 init();
 
 function sendMessage(action, data){
-	browser.runtime.sendMessage({"action": action, "data": data});
+	browser.runtime.sendMessage({"action": action, "data": data}).catch(() => {});
 }
 
-function registerScrollkey(){
-	getScrollPageDownPageUp();
-
-	setTimeout(function(){
-		addKeydown(window);
-	}, 20);
-
-	setTimeout(function(){
-		addKeydownToIframes();
-	}, 2000);
-}
-
-/// Neat URL code
-// Copied from https://stackoverflow.com/questions/8498592/extract-hostname-name-from-string
-function getDomain(url) {
-	if(url == undefined || url == null) return null;
-
-    let hostname = url.replace("www.", ""); // leave www out of this discussion. I don't consider this a subdomain
-    //find & remove protocol (http, ftp, etc.) and get hostname
-
-    if (url.indexOf("://") > -1) {
-        hostname = hostname.split('/')[2];
-    }
-    else {
-        hostname = hostname.split('/')[0];
-    }
-
-    //find & remove port number
-    hostname = hostname.split(':')[0];
-    //find & remove "?"
-    hostname = hostname.split('?')[0];
-
-    return hostname;
-}
-
-/// Neat URL code
-// Copied from https://stackoverflow.com/questions/8498592/extract-hostname-name-from-string
-function getRootDomain(url) {
-	if(url == undefined || url == null) return null;
-
-    let domain = getDomain(url),
-        splitArr = domain.split('.'),
-        arrLen = splitArr.length;
-
-    //extracting the root domain here
-    if (arrLen > 2) {
-        if(splitArr[arrLen - 2].length <= 3){
-            // oops.. this is becoming an invalid URL
-            // Example URLs that trigger this code path are https://images.google.co.uk and https://google.co.uk
-            domain = splitArr[arrLen - 3] + '.' + splitArr[arrLen - 2] + '.' + splitArr[arrLen - 1];
-        }else{
-            domain = splitArr[arrLen - 2] + '.' + splitArr[arrLen - 1];
-        }
-    }
-
-    return domain;
-}
-
-let scrollDownOrUp = function(id, factor, win){
-	let scrollValue = getScrollValue(id);
-	let horizontalScroll = getHorizontalScroll(id+100);
-
-	let scrollBehaviour = "auto";
-	if(scrollkey_smooth_scrolling) scrollBehaviour = "smooth";
-
-	if(horizontalScroll == true){
-		win.scrollBy({
-			left: scrollValue * factor,
-			behavior: scrollBehaviour,
-		});
-
-		let limit = Math.max(win.document.body.scrollWidth, win.document.body.offsetWidth, win.document.documentElement.clientWidth, win.document.documentElement.scrollWidth, win.document.documentElement.offsetWidth) - win.innerWidth;
-		
-		if(limit <= 0){
-			if(alreadyNotifiedStatus === "" || alreadyNotifiedStatus === "notify_tip_vertical"){
-				sendMessage("notify", browser.i18n.getMessage("notify_tip_horizontal")); // "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut."
-			}
-
-			alreadyNotifiedStatus = "notify_tip_horizontal";
-			return false;
-		}
-	}else{
-		win.scrollBy({
-			top: scrollValue * factor,
-			behavior: scrollBehaviour,
-		});
-
-		// https://stackoverflow.com/questions/17688595/finding-the-maximum-scroll-position-of-a-page
-		let limit = Math.max(win.document.body.scrollHeight, win.document.body.offsetHeight, win.document.documentElement.clientHeight, win.document.documentElement.scrollHeight, win.document.documentElement.offsetHeight) - win.innerHeight;
-
-		if(limit <= 0){
-			if(alreadyNotifiedStatus === "" || alreadyNotifiedStatus === "notify_tip_horizontal"){
-				sendMessage("notify", browser.i18n.getMessage("notify_tip_vertical")); // "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut."
-			}
-
-			alreadyNotifiedStatus = "notify_tip_vertical";
-			return false;
-		}
+/// Focus handling
+function getDeepActiveElement(doc){
+	let active = doc.activeElement;
+	while(active && active.shadowRoot && active.shadowRoot.activeElement){
+		active = active.shadowRoot.activeElement;
 	}
-	
-	return true;
+	return active;
 }
 
+function isEditable(element){
+	if(!element) return false;
+	if(element.isContentEditable) return true;
+	if(element.closest){
+		const editableHost = element.closest("[contenteditable]");
+		if(editableHost && editableHost.getAttribute("contenteditable") !== "false") return true;
+	}
+
+	const tagName = element.tagName ? element.tagName.toLowerCase() : "";
+	if(tagName === "input" || tagName === "textarea" || tagName === "select") return true;
+
+	const role = element.getAttribute ? element.getAttribute("role") : null;
+	return role === "textbox" || role === "searchbox" || role === "combobox";
+}
+
+// Only react to shortcuts when the user is not typing and nothing else has focus
+function shouldIgnoreEvent(event){
+	if(event.defaultPrevented || event.isComposing) return true;
+
+	const doc = document;
+	if(doc.designMode === "on") return true;
+
+	const active = getDeepActiveElement(doc);
+	const target = event.composedPath ? event.composedPath()[0] : event.target;
+	if(isEditable(active) || isEditable(target)) return true;
+
+	// Keep the original behaviour: only scroll when no element (other than the page itself) has focus
+	return active && active !== doc.body && active !== doc.documentElement;
+}
+
+/// Scrolling
 function getScrollValue(id){
-	if (id == 0) return scrollkey_scrollvalue;
-	if (id == 1) return scrollkey_scrollvalue_shift;
-	if (id == 2) return scrollkey_scrollvalue_alt;
+	if (id == 1) return prefs.scrollkey_scrollvalue_shift;
+	if (id == 2) return prefs.scrollkey_scrollvalue_alt;
+	return prefs.scrollkey_scrollvalue;
 }
 
 function getHorizontalScroll(id){
-	if (id == 100) return scrollkey_horizontal_scroll;
-	if (id == 101) return scrollkey_horizontal_scroll_shift;
-	if (id == 102) return scrollkey_horizontal_scroll_alt;
+	if (id == 1) return prefs.scrollkey_horizontal_scroll_shift;
+	if (id == 2) return prefs.scrollkey_horizontal_scroll_alt;
+	return prefs.scrollkey_horizontal_scroll;
 }
 
-function getScrollPageDownPageUp(){
-	return scrollkey_scroll_pagedown_pageup;
+function getScrollBehaviour(){
+	return prefs.scrollkey_smooth_scrolling ? "smooth" : "auto";
 }
 
-/// Iframe handling
-function addKeydownToIframes(){
-	/// Code from Get Archive, adapted for Scrollkey
-	// Test URL: https://www.w3schools.com/html/html_iframe.asp
-	let frameIdentifiers = ["iframe", "frame"];
-	try{
-		let i = 0;
-		for(i = 0; i < frameIdentifiers.length; i++){
-			let frames = document.getElementsByTagName(frameIdentifiers[i]);
-
-			if(frames.length == 0){
-				continue;
-			}
-
-			let j = 0;
-			for(j = 0; j < frames.length; j++){
-				let frame = frames[j];
-				if(frame.getAttribute("src") == null){
-					continue;
-				}
-				if(frame.getAttribute("src").indexOf("google") > -1 || frame.getAttribute("src").indexOf("facebook") > -1 || frame.getAttribute("src").indexOf("twitter") > -1){
-					continue;
-				}
-				try{
-					let idoc = frame.contentWindow;
-					addKeydown(idoc);
-				}catch(innerex){
-					//console.log(innerex);
-					//console.log("CROSS-DOMAIN IFRAME on URL " + frame.getAttribute("src"));
-				}
-			}
-		}
-	}catch(ex){
-		//console.log("exception!");
-		//console.log(ex);
-		// I don't trust the code above
+function notifyOnce(status){
+	// Don't show the same notification twice in a row for this page
+	if(alreadyNotifiedStatus !== status){
+		sendMessage("notify", browser.i18n.getMessage(status));
 	}
-	/// End of code from Get Archive
+	alreadyNotifiedStatus = status;
 }
 
-setTimeout(function(){
-	addKeydownToIframes();
-}, 500);
+function scrollDownOrUp(id, factor){
+	const scrollValue = getScrollValue(id);
+	const body = document.body;
+	const root = document.documentElement;
+	if(!body || !root) return false;
 
-setTimeout(function(){
-	addKeydownToIframes();
-}, 2000);
-/// End of iframe handling
+	if(getHorizontalScroll(id)){
+		window.scrollBy({
+			left: scrollValue * factor,
+			behavior: getScrollBehaviour(),
+		});
 
-last_g = new Date();
-const DOUBLE_KEYDOWN_THRESHOLD = 250;
-
-addKeydown(window);
-	
-function addKeydown(w){
-	w.addEventListener("keydown", function(event){
-		if (event.defaultPrevented || event.target.ownerDocument.activeElement.tagName.toLowerCase() != "body"){
-			return;
+		const limit = Math.max(body.scrollWidth, body.offsetWidth, root.clientWidth, root.scrollWidth, root.offsetWidth) - window.innerWidth;
+		if(limit <= 0){
+			// "This page cannot be scrolled horizontally. Change the preferences to scroll vertically or try another shortcut."
+			notifyOnce("notify_tip_horizontal");
+			return false;
 		}
+	}else{
+		window.scrollBy({
+			top: scrollValue * factor,
+			behavior: getScrollBehaviour(),
+		});
 
-		let win = event.target.ownerDocument.defaultView;
-
-		// j = 74
-		// k = 75
-		// PageDown = 34
-		// PageUp = 33
-		// Home = 36
-		// End = 35
-		
-		// normal = 0
-		// shift = 1
-		// alt = 2
-		let ok = false;
-
-		if (!event.ctrlKey && !event.metaKey) {
-			if(!event.shiftKey && !event.altKey && event.keyCode == scrollkey_scrollvaluedown){
-				// j
-				ok = scrollDownOrUp(0, DOWN, win);
-			}
-
-			if(!event.shiftKey && !event.altKey && event.keyCode == scrollkey_scrollvalueup){
-				// k
-				ok = scrollDownOrUp(0, UP, win);
-			}
-
-			if(event.shiftKey && !event.altKey && event.keyCode == scrollkey_scrollvaluedown){
-				// shift+j
-				ok = scrollDownOrUp(1, DOWN, win);
-			}
-
-			if(event.shiftKey && !event.altKey && event.keyCode == scrollkey_scrollvalueup){
-				// shift+k
-				ok = scrollDownOrUp(1, UP, win);
-			}
-
-			if(event.altKey && !event.shiftKey && event.keyCode == scrollkey_scrollvaluedown){
-				// alt+j
-				ok = scrollDownOrUp(2, DOWN, win);
-			}
-
-			if(event.altKey && !event.shiftKey && event.keyCode == scrollkey_scrollvalueup){
-				// alt+k
-				ok = scrollDownOrUp(2, UP, win);
-			}
-
-			if (!event.shiftKey && !event.altKey && event.keyCode == 71) {
-				// g
-				if (new Date().getTime() - last_g.getTime() < DOUBLE_KEYDOWN_THRESHOLD)
-				window.scrollTo(0, 0);
-				last_g = new Date();
-			}
-
-			if (event.shiftKey && !event.altKey && event.keyCode == 71) {
-				// G = shift + g
-				window.scrollTo(0, document.body.scrollHeight);
-			}
-
-			if(!event.altKey && !event.shiftKey && event.keyCode == 34){
-				//PageDown
-				if(scrollkey_scroll_pagedown_pageup){
-					ok = scrollDownOrUp(0, DOWN, win);
-				}
-			}
-
-			if(!event.altKey && !event.shiftKey && event.keyCode == 33){
-				//PageUp
-				if(scrollkey_scroll_pagedown_pageup){
-					ok = scrollDownOrUp(0, UP, win);
-				}
-			}
+		// https://stackoverflow.com/questions/17688595/finding-the-maximum-scroll-position-of-a-page
+		const limit = Math.max(body.scrollHeight, body.offsetHeight, root.clientHeight, root.scrollHeight, root.offsetHeight) - window.innerHeight;
+		if(limit <= 0){
+			// "This page cannot be scrolled vertically. Change the preferences to scroll horizontally or try another shortcut."
+			notifyOnce("notify_tip_vertical");
+			return false;
 		}
+	}
 
-		// don't allow for double actions for a single event
-		if(ok){
-			event.preventDefault();
+	return true;
+}
+
+function onKeydown(event){
+	if (event.ctrlKey || event.metaKey || shouldIgnoreEvent(event)){
+		return;
+	}
+
+	// modifier: normal = 0, shift = 1, alt = 2
+	let modifier = -1;
+	if(!event.shiftKey && !event.altKey) modifier = 0;
+	if(event.shiftKey && !event.altKey) modifier = 1;
+	if(event.altKey && !event.shiftKey) modifier = 2;
+	if(modifier === -1) return;
+
+	const keyCode = event.keyCode;
+	let ok = false;
+
+	if(keyCode == prefs.scrollkey_scrollvaluedown){
+		ok = scrollDownOrUp(modifier, DOWN);
+	}else if(keyCode == prefs.scrollkey_scrollvalueup){
+		ok = scrollDownOrUp(modifier, UP);
+	}else if(keyCode == KEYCODE_G && modifier === 0){
+		// gg = scroll to top
+		const now = Date.now();
+		if(now - lastG < DOUBLE_KEYDOWN_THRESHOLD){
+			window.scrollTo({top: 0, behavior: getScrollBehaviour()});
 		}
-	});
+		lastG = now;
+	}else if(keyCode == KEYCODE_G && modifier === 1){
+		// G = shift + g = scroll to bottom
+		window.scrollTo({top: document.documentElement.scrollHeight, behavior: getScrollBehaviour()});
+	}else if(modifier === 0 && prefs.scrollkey_scroll_pagedown_pageup){
+		if(keyCode == KEYCODE_PAGEDOWN){
+			ok = scrollDownOrUp(0, DOWN);
+		}else if(keyCode == KEYCODE_PAGEUP){
+			ok = scrollDownOrUp(0, UP);
+		}
+	}
+
+	// don't allow for double actions for a single event
+	if(ok){
+		event.preventDefault();
+	}
 }

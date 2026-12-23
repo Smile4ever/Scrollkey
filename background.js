@@ -1,3 +1,6 @@
+// Chrome has no "browser" namespace; its "chrome" APIs return promises in Manifest V3
+globalThis.browser = globalThis.browser || globalThis.chrome;
+
 ///Messages
 // listen for messages from the content or options script
 browser.runtime.onMessage.addListener(function(message) {
@@ -10,28 +13,16 @@ browser.runtime.onMessage.addListener(function(message) {
 	}
 });
 
-// See also https://developer.mozilla.org/en-US/Add-ons/WebExtensions/API/Tabs/sendMessage
-function sendMessage(action, data){
-	function logTabs(tabs) {
-		for (tab of tabs) {
-			browser.tabs.sendMessage(tab.id, {"action": action, "data": data});
-		}
-	}
-
-	browser.tabs.query({currentWindow: true, active: true}).then(logTabs, onError);
-}
-
 /// Helper functions
-function onError(error) {
-	//console.log(`Error: ${error}`);
-}
-
 function notify(message){
+	if(!message) return;
+
+	// browser.extension.getURL is not available in Manifest V3, use browser.runtime.getURL
 	browser.notifications.create(message.substring(0, 20),
 	{
 		type: "basic",
-		iconUrl: browser.extension.getURL("icons/scrollkey.svg"),
+		iconUrl: browser.runtime.getURL("icons/scrollkey-128.png"),
 		title: "Scrollkey",
 		message: message
-	});
+	}).catch(console.error);
 }

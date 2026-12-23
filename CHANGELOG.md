@@ -1,3 +1,21 @@
+3.2.0 (2026-12-23)
+==================
+* Fix: don't scroll while typing in rich text editors (contenteditable, e.g. Evernote), fixes Smile4ever/firefoxaddons#152
+* Fix: the domain blacklist was ignored, because the keyboard shortcuts were also registered without checking the blacklist
+* Blacklist: domains can be separated by commas, spaces or newlines, and also apply to subdomains
+* Blacklist and other preferences apply immediately, without reloading the page
+* Configure the scroll keys by pressing the key instead of typing a keycode, fixes Smile4ever/firefoxaddons#81
+* Fix: notifications didn't work in Manifest V3 (browser.extension.getURL is not available anymore)
+* Fix: missing labels next to the scroll key fields in the options
+* Fix: wrong descriptions for the Shift and Alt sections in the options
+* Run in all frames (also cross-origin iframes) instead of attaching to same-origin iframes after a delay
+* Remove the unused "tabs" permission
+* Use a PNG icon instead of SVG, because Chrome doesn't support SVG icons in the manifest
+* Declare that Scrollkey does not collect any data (data_collection_permissions)
+* Build with Node.js (npm run build) instead of build.sh; Chrome uses chrome.* directly instead of the WebExtension polyfill
+* Tests (npm test) and a GitHub Actions workflow that builds every push and creates a GitHub release with the Firefox and Chrome zips for a new version
+* The built zips are no longer in the repository: every version has a release on GitHub
+
 3.1.0 (2024-08-26)
 ==================
 * Upgrade to Manifest V3, make sure that Scrollkey has the necessary permissions to access to the webpages you browse

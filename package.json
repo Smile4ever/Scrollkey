@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test \"test/*.test.js\"",
+    "lint:firefox": "node scripts/build.js firefox && npx --yes web-ext@8 lint -s dist/firefox"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Smile4ever/Scrollkey.git"
+  },
+  "devDependencies": {
+    "jsdom": "^24.1.3"
+  }
+}
