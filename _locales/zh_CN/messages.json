@@ -109,6 +109,6 @@
   },
   "preferences": {
     "message": "首选项",
-    "description": "Menu item of the toolbar button (Firefox)"
+    "description": "Menu item of the toolbar button (Firefox only)"
   }
 }

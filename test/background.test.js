@@ -23,8 +23,8 @@ function run(options){
 		i18n: { getMessage: (key) => key },
 		notifications: { create: async (id, o) => { calls.notifications.push(o); } }
 	};
+	browser.action = { onClicked: on("actionClicked") };
 	if(options.firefox){
-		browser.action = { onClicked: on("actionClicked") };
 		browser.menus = {
 			removeAll: async () => {},
 			create: (item) => { calls.menus.push(item); },
@@ -46,9 +46,11 @@ test("background: Firefox has Preferences in the menu of the toolbar button", as
 	assert.strictEqual(calls.optionsOpened, 2);
 });
 
-test("background: Chrome (no toolbar button, no menus) only handles notifications", async () => {
+test("background: Chrome has the toolbar button without an extra menu item, and notifications", async () => {
 	const { calls, listeners } = run({ firefox: false });
 	assert.strictEqual(listeners.installed, undefined);
+	listeners.actionClicked();
+	assert.strictEqual(calls.optionsOpened, 1);
 	listeners.message({ action: "notify", data: "Saved preferences" });
 	await tick();
 	assert.strictEqual(calls.notifications[0].message, "Saved preferences");

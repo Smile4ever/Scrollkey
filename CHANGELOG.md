@@ -7,7 +7,7 @@
 * Configure the scroll keys by pressing the key instead of typing a keycode, fixes Smile4ever/firefoxaddons#81
 * New options page in the style of Neat URL: opens in a tab, follows the dark or light theme of the browser, switches instead of checkboxes, shows the shortcuts with the chosen keys, a save bar with "Undo changes" and a warning for unsaved changes, and a button to restore the defaults
 * Translate the new texts and the description of the domain blacklist in all languages
-* Firefox: toolbar button that opens the options, with "Preferences" in its context menu
+* Toolbar button that opens the options. In Firefox its context menu also has "Preferences" (Chrome has "Options" there already).
 * Fix: notifications didn't work in Manifest V3 (browser.extension.getURL is not available anymore)
 * Fix: missing labels next to the scroll key fields in the options
 * Fix: wrong descriptions for the Shift and Alt sections in the options

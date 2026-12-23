@@ -109,6 +109,6 @@
   },
   "preferences": {
     "message": "Einstellungen",
-    "description": "Menu item of the toolbar button (Firefox)"
+    "description": "Menu item of the toolbar button (Firefox only)"
   }
 }

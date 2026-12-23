@@ -13,8 +13,8 @@ browser.runtime.onMessage.addListener(function(message) {
 	}
 });
 
-/// Toolbar button (Firefox only, the Chrome build has no button)
-// A click on the button opens the options, and its context menu has "Preferences"
+/// Toolbar button: a click opens the options
+// Firefox: the context menu of the button gets "Preferences". Chrome has "Options" there already.
 if(browser.action && browser.action.onClicked){
 	browser.action.onClicked.addListener(() => browser.runtime.openOptionsPage());
 }
