@@ -10,6 +10,10 @@
       "background.js"
     ]
   },
+  "action": {
+    "default_icon": "icons/scrollkey-128.png",
+    "default_title": "Scrollkey"
+  },
   "icons": {
     "128": "icons/scrollkey-128.png"
   },
@@ -41,6 +45,7 @@
   },
   "permissions": [
     "storage",
-    "notifications"
+    "notifications",
+    "menus"
   ]
 }

@@ -106,5 +106,9 @@
   "keycapture_descr": {
     "message": "点击一个输入框，然后按下要使用的键。",
     "description": ""
+  },
+  "preferences": {
+    "message": "首选项",
+    "description": "Menu item of the toolbar button (Firefox)"
   }
 }

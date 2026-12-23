@@ -24,6 +24,9 @@ const TARGETS = {
 			// Chrome runs the background script as a service worker
 			manifest.background = { service_worker: manifest.background.scripts[0] };
 			delete manifest.browser_specific_settings;
+			// The toolbar button with its menu is only for Firefox
+			delete manifest.action;
+			manifest.permissions = manifest.permissions.filter((permission) => permission != "menus");
 		}
 	}
 };

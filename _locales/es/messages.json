@@ -106,5 +106,9 @@
   "keycapture_descr": {
     "message": "Haga clic en un campo y pulse la tecla que desea usar.",
     "description": ""
+  },
+  "preferences": {
+    "message": "Preferencias",
+    "description": "Menu item of the toolbar button (Firefox)"
   }
 }

@@ -106,5 +106,9 @@
   "keycapture_descr": {
     "message": "Cliquez sur un champ et appuyez sur la touche que vous voulez utiliser.",
     "description": ""
+  },
+  "preferences": {
+    "message": "Préférences",
+    "description": "Menu item of the toolbar button (Firefox)"
   }
 }

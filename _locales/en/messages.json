@@ -106,5 +106,9 @@
   "link_donate": {
     "message": "Donate",
     "description": ""
+  },
+  "preferences": {
+    "message": "Preferences",
+    "description": "Menu item of the toolbar button (Firefox)"
   }
 }

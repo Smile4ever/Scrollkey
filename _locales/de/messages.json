@@ -106,5 +106,9 @@
   "keycapture_descr": {
     "message": "Klicken Sie auf ein Feld und drücken Sie die gewünschte Taste.",
     "description": ""
+  },
+  "preferences": {
+    "message": "Einstellungen",
+    "description": "Menu item of the toolbar button (Firefox)"
   }
 }
